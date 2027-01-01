@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    /* Language & runtime */
+    "target": "ES2023",                 // modern Node runs this natively
+    "lib": ["ES2023"],                  // no DOM: this is a server
+    "types": ["node"],                  // Node globals: process, Buffer, etc.
+
+    /* Modules (ESM for Node) */
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "verbatimModuleSyntax": true,       // forces `import type` for type-only imports
+    "isolatedModules": true,            // required by tsx/esbuild (file-by-file compile)
+    "resolveJsonModule": true,          // allows importing .json files
+
+    /* Output */
+    "rootDir": "src",
+    "outDir": "dist",
+    "sourceMap": true,                  // stack traces point to .ts lines
+
+    /* Type safety */
+    "strict": true,
+    "noUncheckedIndexedAccess": true,   // arr[0] is T | undefined, which catches real bugs
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+
+    /* Sanity */
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}
